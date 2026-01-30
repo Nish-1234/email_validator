@@ -1,0 +1,178 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║         EMAIL VALIDATOR - SETUP & USAGE INSTRUCTIONS         ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+📦 WHAT THIS DOES
+═════════════════
+
+Reads your Excel file and adds a "Email_Validation" column with:
+  ✓ VALID   - for valid emails
+  ✗ INVALID - for invalid emails
+
+
+🚀 SETUP (One Time)
+════════════════════
+
+Step 1: Install Python packages
+--------------------------------
+Open terminal/command prompt and run:
+
+    pip install -r requirements.txt
+
+This installs: pandas, openpyxl, dnspython, xlrd
+
+
+📝 HOW TO USE
+══════════════
+
+Step 1: Put your Excel file in the "input" folder
+--------------------------------------------------
+Example: input/my_emails.xlsx
+
+
+Step 2: Run the validator
+--------------------------
+    python main.py input/my_emails.xlsx
+
+
+Step 3: Get results from "output" folder
+-----------------------------------------
+File will be named: my_emails_validated_TIMESTAMP.xlsx
+
+
+🎯 QUICK EXAMPLE
+═════════════════
+
+Your Input Excel (input/contacts.xlsx):
+┌──────────┬──────────────────┬────────────┐
+│ Name     │ Email            │ Phone      │
+├──────────┼──────────────────┼────────────┤
+│ John     │ john@example.com │ 1234567890 │
+│ Jane     │ invalid.email@   │ 9876543210 │
+│ Bob      │ bob@company.org  │ 5551234567 │
+└──────────┴──────────────────┴────────────┘
+
+Run Command:
+    python main.py input/contacts.xlsx
+
+Your Output Excel (output/contacts_validated_TIMESTAMP.xlsx):
+┌──────────┬──────────────────┬──────────────────┬────────────┐
+│ Name     │ Email            │ Email_Validation │ Phone      │
+├──────────┼──────────────────┼──────────────────┼────────────┤
+│ John     │ john@example.com │ VALID            │ 1234567890 │
+│ Jane     │ invalid.email@   │ INVALID          │ 9876543210 │
+│ Bob      │ bob@company.org  │ VALID            │ 5551234567 │
+└──────────┴──────────────────┴──────────────────┴────────────┘
+
+
+⚡ OPTIONS
+══════════
+
+Fast Mode (No domain check - faster but less accurate):
+    python main.py input/file.xlsx --no-domain-check
+
+Normal Mode (Checks domain exists - slower but accurate):
+    python main.py input/file.xlsx
+
+
+📂 FOLDER STRUCTURE
+════════════════════
+
+email_validator/
+├── main.py              ← Run this file
+├── requirements.txt     ← Install dependencies
+├── README.md           ← Documentation
+├── create_sample.py    ← Create test file
+│
+├── input/              ← PUT YOUR EXCEL FILES HERE
+│   └── sample_emails.xlsx
+│
+├── output/             ← GET RESULTS HERE
+│   └── (validated files appear here)
+│
+├── logs/               ← Log files (if errors occur)
+│
+└── src/                ← Source code (don't modify)
+    ├── email_validator.py
+    └── excel_processor.py
+
+
+🧪 TEST WITH SAMPLE DATA
+══════════════════════════
+
+A sample file is already included!
+
+Test it:
+    python main.py input/sample_emails.xlsx
+
+Check output folder for results.
+
+
+❓ TROUBLESHOOTING
+═══════════════════
+
+Problem: "pip" command not found
+Solution: Install Python from python.org first
+
+Problem: "Module not found" error
+Solution: Run: pip install -r requirements.txt
+
+Problem: "File not found" error
+Solution: Make sure file is in "input" folder
+         Example: python main.py input/yourfile.xlsx
+
+Problem: DNS timeout or network errors
+Solution: Use fast mode: python main.py input/file.xlsx --no-domain-check
+
+Problem: Excel file can't be read
+Solution: • Close file in Excel first
+          • Make sure it's .xlsx or .xls format
+          • File is not corrupted
+
+
+💡 TIPS
+════════
+
+1. Always keep Excel file CLOSED when running validator
+2. For large files (10,000+ emails), use --no-domain-check
+3. Sample file included to test: input/sample_emails.xlsx
+4. Output files have timestamp so old results won't be overwritten
+5. Email column is auto-detected (Email, email, E-mail, etc.)
+
+
+📊 WHAT IT CHECKS
+══════════════════
+
+✓ Has @ symbol
+✓ Valid email format (user@domain.com)
+✓ No spaces or invalid characters
+✓ Domain exists (optional, can be disabled)
+✓ Proper length limits
+
+
+🔧 SYSTEM REQUIREMENTS
+═══════════════════════
+
+• Python 3.7 or higher
+• Windows, Mac, or Linux
+• Internet connection (for domain checking)
+
+
+📞 NEXT STEPS
+══════════════
+
+1. ✓ Install packages: pip install -r requirements.txt
+2. ✓ Test with sample: python main.py input/sample_emails.xlsx
+3. ✓ Add your Excel file to input/ folder
+4. ✓ Run: python main.py input/your_file.xlsx
+5. ✓ Check output/ folder for results
+
+
+═══════════════════════════════════════════════════════════════
+
+That's it! Simple and straightforward. 🎉
+
+═══════════════════════════════════════════════════════════════
